@@ -1,0 +1,52 @@
+---
+description: habit_fire 架构约束；越界须先确认；完整规范见 docs/architecture.md
+alwaysApply: true
+---
+
+# habit_fire 架构约束（AI 必遵）
+
+完整规范见 `docs/architecture.md`。改代码前对照；本规则是强制摘要。
+
+## 越界先确认（硬门禁）
+
+若用户需求会**修改或突破**目录、分层、依赖方向、已锁定技术栈或「刻意不做」范围：**先停**，说明与国土地图的冲突点，询问是否同意改框架。未获明确同意前不得动手。
+
+同意后顺序：**先改** `docs/architecture.md` → **再看**本规则是否同步 → **最后**改代码。
+
+## 技术栈（锁定）
+
+Flutter + `flutter_riverpod` + Firebase Auth（Email/密码）+ Cloud Firestore。  
+无 go_router / get_it / Bloc / freezed / 本地 DB。Providers 即 DI。
+
+## 代码落点
+
+| 内容 | 放哪里 |
+|------|--------|
+| 认证 UI + providers | `lib/features/auth/presentation/`（薄封装 → `auth/data/`） |
+| Habit 实体 / 仓库接口 | `lib/features/habits/domain/`（无 usecase 目录） |
+| Firestore 实现 | `lib/features/habits/data/` |
+| Home + habits providers | `lib/features/habits/presentation/` |
+| loading / error | `lib/shared/widgets/` |
+| 壳与门闩 | `lib/app.dart`；入口 `lib/main.dart` |
+
+## 分层速记
+
+- `presentation → domain ← data`；`domain` 禁 Flutter / Firebase / Riverpod
+- presentation 不直接碰 Firestore；经仓库接口 + provider 注入
+- feature 间禁止互扒内部；跨 feature 只经公开 provider / auth 门闩
+- `shared` 不得 import `features/*`
+
+## Riverpod / Firebase
+
+- `authStateProvider` 门闩：未登录 → 登录页；已登录 → Home
+- habits `StreamProvider` 跟随 uid；登出 / 换号必须切流
+- 路径：`users/{uid}/habits/{id}`；Rules 只锁本人 uid
+- 错密码 / 断网 / 权限错误必须有可见反馈
+
+## 命名与注释
+
+文件 `snake_case`；类 `PascalCase`；`XxxPage` / `XxxRepository`；文件顶 `///`；注释中文；UI 文案英文。
+
+## 刻意不做
+
+社交登录、离线优先、推送、支付、完整 Clean/usecase、塞进 ideaLink、云笔记/图谱。范围冻结后只修 bug / 改包装。
