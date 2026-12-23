@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "745893233167",
+    "project_id": "habit-fire-b9d04",
+    "storage_bucket": "habit-fire-b9d04.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:745893233167:android:5006409d66d162e54dd97a",
+        "android_client_info": {
+          "package_name": "com.habitfire.habit_fire"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuNCECWTLj2URqPPwXgCeBnxBL5jXWjXE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

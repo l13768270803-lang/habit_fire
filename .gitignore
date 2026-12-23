@@ -1,32 +1,54 @@
-# Flutter / Dart
-.dart_tool/
-.packages
-.pub-cache/
-.pub/
-build/
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.flutter-plugins
-.flutter-plugins-dependencies
-*.iml
+# Miscellaneous
 *.class
 *.log
 *.pyc
 *.swp
 .DS_Store
 .atom/
-.idea/
-.vscode/
-*.g.dart
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
 
-# Secrets — never commit
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code / Cursor local
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Secrets — never commit service accounts or private keys
 .env
 .env.*
 *.pem
 *-firebase-adminsdk-*.json
 serviceAccount*.json
-google-services.json
-GoogleService-Info.plist
 
 # Firebase local (if any)
 .firebase/

@@ -1,0 +1,34 @@
+---
+description: habit_fire 项目记忆：Firebase 真实项目 ID 等不可忘事实
+alwaysApply: true
+---
+
+# 项目记忆
+
+用户问 Firebase / 项目名时，直接用这里的值，不要猜。
+
+## Firebase
+
+- 显示名（Project name）：`habit-fire`
+- **真正项目 ID（Project ID）**：`habit-fire-b9d04`
+- 后续 `flutterfire configure`、Console、文档一律用 Project ID，不要用显示名顶替。
+- 方案：Spark（免费）
+- Auth：已启用电子邮件/密码
+- Firestore：标准版，数据库 ID `(default)`，位置 `asia-east2`（香港）
+- Rules：仅允许登录用户读写 `users/{自己的uid}/habits/{habitId}`
+
+## 本机工具（官方渠道，装在 D 盘）
+
+- Flutter SDK：`D:\dev\flutter`
+- Firebase CLI：`D:\dev\npm-global`（npm 官方包 `firebase-tools`）
+- Pub / FlutterFire CLI 缓存：`D:\dev\pub-cache`
+- Firebase CLI 已登录账号：`l13768270803@gmail.com`（以当时 `firebase login:list` 为准）
+
+阶段 0 已完成（Console + CLI 安装与登录）。
+阶段 1 已完成：Flutter 工程已建；Android 包名 `com.habitfire.habit_fire`；已生成 `lib/firebase_options.dart`。
+阶段 2 已完成：`main` / `app` 门闩、shared loading/error、authState 占位页。
+阶段 3 已完成：Email/密码登录、注册、登出；错密码/断网有 SnackBar。
+阶段 4 已完成：Firestore 习惯加/列表/勾/删；列表流跟随 uid。
+阶段 5 已完成：README 已补跑通说明；`flutter analyze` / `flutter test` 通过。未自动 commit。
+Android App ID：`1:745893233167:android:5006409d66d162e54dd97a`
+Windows App ID：`1:745893233167:web:7312d5b8e0a45e414dd97a`

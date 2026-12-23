@@ -1,0 +1,36 @@
+---
+description: 任何下载只允许官方渠道；禁止镜像、第三方安装器和来路不明的 skills
+alwaysApply: true
+---
+
+# 官方下载渠道（硬门禁）
+
+本项目凡下载、安装、更新、拉依赖、装 CLI、装 skill，**只允许官方渠道**。非官方一律不碰。即使用户机器上已配置镜像，本仓库操作也不得主动改用镜像。
+
+## 必须
+
+- 先确认来源是该软件的官方文档、官方包仓库或官方发布页，再下载。
+- 装到本机时优先 D 盘；官方渠道装不到 D 盘时，才允许落到官方默认路径。
+- 来源不确定：停下来问用户，不得自行找替代源。
+
+## 本项目认定的官方渠道
+
+| 内容 | 官方渠道 |
+|------|----------|
+| Flutter / Dart SDK 与工具 | [flutter.dev](https://docs.flutter.dev/get-started/install) / [dart.dev](https://dart.dev/get-dart) |
+| Dart / Flutter 包 | [pub.dev](https://pub.dev)（`flutter pub` / `dart pub`） |
+| FlutterFire CLI | `dart pub global activate flutterfire_cli`（pub.dev 官方包） |
+| Firebase CLI | [firebase.google.com/docs/cli](https://firebase.google.com/docs/cli)：`npm install -g firebase-tools` 或官方 Windows 独立二进制 |
+| Node 包 | [npmjs.com](https://www.npmjs.com) 上的官方包名，例如 `firebase-tools` |
+| Firebase / Google 控制台与文档 | [console.firebase.google.com](https://console.firebase.google.com) / [firebase.google.com](https://firebase.google.com) |
+| Flutter / Dart skills | 仅当用户明确要求时，从官方仓库安装：`dart-lang/skills`、`flutter/agent-plugins` |
+
+## 禁止
+
+- 第三方镜像、加速站、网盘、不明 GitHub gist / 个人仓库、整合包、破解包
+- `storage.flutter-io.cn`、`pub.flutter-io.cn` 等非官方镜像
+- Chocolatey / Scoop /  winget 社区源，除非该页明确就是上游官方且用户同意
+- 来路不明的 Cursor / Agent skills、`npx skills add` 非官方仓库、群文件、别人推荐的安装脚本
+- `curl | bash`、远程一键脚本，除非该脚本就在官方文档里且用户同意
+
+官方失败时：报告失败原因，等用户决定。不得改用镜像“先装上再说”。
