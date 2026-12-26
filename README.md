@@ -6,6 +6,16 @@ Sign in with email/password, then add, complete, and delete habits. The same acc
 
 Architecture notes: [`docs/architecture.md`](docs/architecture.md).
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/01-login.jpg" alt="Login page" width="220" />
+  <img src="docs/screenshots/02-empty.jpg" alt="Empty habit list" width="220" />
+  <img src="docs/screenshots/03-add-habit.jpg" alt="Add habit dialog" width="220" />
+  <img src="docs/screenshots/04-list.jpg" alt="Habit list with one item marked done" width="220" />
+  <img src="docs/screenshots/05-wrong-password.jpg" alt="Wrong email or password message" width="220" />
+</p>
+
 ## Features
 
 - Email/password register, sign in, and sign out
